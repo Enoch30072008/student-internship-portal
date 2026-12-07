@@ -24,7 +24,7 @@ function showApplications() {
       <h3>${application.title}</h3>
       <p class="company">${application.company}</p>
       <p class="stipend">${application.stipend}</p>
-      <button>Remove</button>-
+      <button>Remove</button>
     `;
 
     var removeButton = card.querySelector("button");
@@ -78,10 +78,10 @@ var saveButtons = document.querySelectorAll(".save-btn");
 
 saveButtons.forEach(function (button) {
   button.addEventListener("click", function () {
-    if (button.textContent == "Save ☆") {
-      button.textContent = "Saved ★";
+    if (button.textContent == "Save \u2606") {
+      button.textContent = "Saved \u2605";
     } else {
-      button.textContent = "Save ☆";
+      button.textContent = "Save \u2606";
     }
   });
 });
