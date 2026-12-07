@@ -1,113 +1,129 @@
-var apps = JSON.parse(localStorage.apps || "[]");
+// Get saved applications
+var apps = JSON.parse(localStorage.getItem("apps") || "[]");
 
-// 1. SAVE FUNCTION
-function save() {
-  localStorage.apps = JSON.stringify(apps);
+// Save applications
+function saveApplications() {
+  localStorage.setItem("apps", JSON.stringify(apps));
 }
 
-// 2. SHOW APPLICATIONS
-function show() {
-  var box = document.getElementById("myApplications");
+// Show applications on My Applications page
+function showApplications() {
+  var box = document.getElementById("myApplication");
 
-  if (!box) return;
+  if (box == null) {
+    return;
+  }
 
   box.innerHTML = "";
 
   apps.forEach(function (application, index) {
-    box.innerHTML += `
-      <article class="card">
-        <h3>${application.title}</h3>
-        <p class="company">${application.company}</p>
-        <p class="stipend">${application.stipend}</p> 
+    var card = document.createElement("article");
+    card.className = "card";
 
-        <button data-action="remove" data-i="${index}">
-          Remove
-        </button>
-      </article>
-    `; //template literal
+    card.innerHTML = `
+      <h3>${application.title}</h3>
+      <p class="company">${application.company}</p>
+      <p class="stipend">${application.stipend}</p>
+      <button>Remove</button>-
+    `;
+
+    var removeButton = card.querySelector("button");
+
+    removeButton.addEventListener("click", function () {
+      if (confirm("Are you sure you want to remove?")) {
+        apps.splice(index, 1);
+        saveApplications();
+        showApplications();
+      }
+    });
+
+    box.appendChild(card);
   });
 }
 
-// 3. CONFIRM FUNCTION
-function askConfirm(message, callback) {
-  if (confirm(message)) {
-    callback();
-  }
-}
+// Apply for an internship
+var applyButtons = document.querySelectorAll(".apply-btn");
 
-// 4. CLICK EVENTS (APPLY, SAVE, REMOVE)
-document.onclick = function (e) {
-  var button = e.target;
-  var action = button.dataset.action;
-
-  // APPLY BUTTON
-  if (action == "apply") {
+applyButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
     var card = button.closest(".card");
-
     var title = card.querySelector("h3").textContent;
     var company = card.querySelector(".company").textContent;
     var stipend = card.querySelector(".stipend").textContent;
+    var alreadyApplied = false;
 
-    apps.push({
-      title: title,
-      company: company,
-      stipend: stipend,
+    apps.forEach(function (application) {
+      if (application.title == title) {
+        alreadyApplied = true;
+      }
     });
 
-    save();
+    if (alreadyApplied == false) {
+      apps.push({
+        title: title,
+        company: company,
+        stipend: stipend
+      });
+
+      saveApplications();
+    }
 
     button.textContent = "Applied";
     button.disabled = true;
-  }
+  });
+});
 
-// SAVE BUTTON
-if (action === "save") {
-    button.textContent = button.textContent === "Save ☆" ? "Saved ★" : "Save ☆";
-}
+// Save and unsave an internship
+var saveButtons = document.querySelectorAll(".save-btn");
 
-  // REMOVE BUTTON
-  if (action == "remove") {
-    var index = button.dataset.i;
-
-    askConfirm("Are you sure you want to remove?", function () {
-      apps.splice(index, 1);
-      save();
-      show();
-    });
-  }
-};
-
-// 5. DISPLAY SAVED APPLICATIONS
-show();
-
-// 6. CHECK ALREADY APPLIED
-document.querySelectorAll("[data-action='apply']").forEach(function (button) {
-  var card = button.closest(".card");
-  var title = card.querySelector("h3").textContent;
-
-  apps.forEach(function (application) {
-    if (application.title == title) {
-      button.textContent = "Applied";
-      button.disabled = true;
+saveButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    if (button.textContent == "Save ☆") {
+      button.textContent = "Saved ★";
+    } else {
+      button.textContent = "Save ☆";
     }
   });
 });
 
-// 7. FILTER FUNCTION
-function filter() {
-  var text = document.getElementById("search").value.toLowerCase();
-  var category = document.getElementById("category").value;
-  var type = document.getElementById("type").value;
+// Check which internships are already applied
+var cards = document.querySelectorAll(".card");
 
-  document.querySelectorAll(".card[data-category]").forEach(function (card) {
+cards.forEach(function (card) {
+  var button = card.querySelector(".apply-btn");
+
+  if (button != null) {
+    var title = card.querySelector("h3").textContent;
+
+    apps.forEach(function (application) {
+      if (application.title == title) {
+        button.textContent = "Applied";
+        button.disabled = true;
+      }
+    });
+  }
+});
+
+// Search and filter internships
+function filterInternships() {
+  var searchText = document.getElementById("search").value.toLowerCase();
+  var selectedCategory = document.getElementById("category").value;
+  var selectedType = document.getElementById("type").value;
+  var cards = document.querySelectorAll(".apply-btn");
+
+  cards.forEach(function (button) {
+    var card = button.closest(".card");
     var title = card.querySelector("h3").textContent.toLowerCase();
-    var company = card.querySelector(".company").textContent.toLowerCase();
+    var companyDetails = card.querySelector(".company").textContent.split(" · ");
+    var company = companyDetails[0].toLowerCase();
+    var category = companyDetails[1];
+    var type = companyDetails[2];
 
-    var textOk = title.includes(text) || company.includes(text);
-    var categoryOk = !category || card.dataset.category == category;
-    var typeOk = !type || card.dataset.type == type;
+    var searchMatch = title.includes(searchText) || company.includes(searchText);
+    var categoryMatch = selectedCategory == "" || category == selectedCategory;
+    var typeMatch = selectedType == "" || type == selectedType;
 
-    if (textOk && categoryOk && typeOk) {
+    if (searchMatch && categoryMatch && typeMatch) {
       card.style.display = "";
     } else {
       card.style.display = "none";
@@ -115,29 +131,29 @@ function filter() {
   });
 }
 
-// 8. FILTER EVENT LISTENERS
+// Filter event listeners
 var search = document.getElementById("search");
 var category = document.getElementById("category");
 var type = document.getElementById("type");
 
-if (search) {
-    search.addEventListener("input", filter);
+if (search != null) {
+  search.addEventListener("input", filterInternships);
 }
 
-if (category) {
-    category.addEventListener("change", filter);
+if (category != null) {
+  category.addEventListener("change", filterInternships);
 }
 
-if (type) {
-    type.addEventListener("change", filter);
+if (type != null) {
+  type.addEventListener("change", filterInternships);
 }
 
-// 9. PROFILE FORM SUBMIT
+// Profile and employer forms
 var form = document.querySelector("form");
 
-if (form) {
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+if (form != null) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
     if (location.href.includes("employer")) {
       alert("Internship published successfully!");
@@ -148,3 +164,6 @@ if (form) {
     form.reset();
   });
 }
+
+// Display saved applications
+showApplications();

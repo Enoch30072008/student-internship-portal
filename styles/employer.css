@@ -6,8 +6,7 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; 
-  line-height: 1.55;             
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;         
   min-height: 100vh;             
   background-color: #f4f1f8;     
 }

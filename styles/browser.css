@@ -1,175 +1,178 @@
-
-
 * {
-  box-sizing: border-box;       
-  margin: 0;                     
+  box-sizing: border-box;
+  margin: 0;
+  /* padding: 0; */
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; 
-  line-height: 1.55;             
-  min-height: 100vh;             
-  background-color: #f4f1f8;     
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  min-height: 100vh;
+  background-color: #f4f1f8;
 }
 
 a {
-  text-decoration: none;         
+  text-decoration: none;
 }
 
 .topbar {
-  background-color: #35204f;     
-  padding: 0 40px;               
-  min-height: 62px;              
-  display: flex;                 
-  align-items: center;           
-  position: fixed;               
-  width: 100%;                   
+  background-color: #35204f;
+  padding: 0px 40px;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  position: fixed;
+  width: 100%;
 }
 
 .logo {
-  color: white;                  
-  font-weight: 700;              
-  font-size: 1.2rem;             
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .topbar nav {
-  display: flex;                 
-  margin-left: auto;             
+  display: flex;
+  margin-left: auto;
 }
 
 .topbar nav a {
   display: flex;
-  align-items: center;           
-  padding: 10px 16px;               
-  margin: 10px;                  
-  color: white;                  
-  border-radius: 10px;           
+  align-items: center;
+  padding: 10px 16px;
+  margin: 10px;
+  color: white;
+  border-radius: 10px;
 }
 
 .topbar nav a:hover,
 .topbar nav a.active {
-  color: #251101;                
-  background-color: #dccbfa;     
-  box-shadow: 5px 5px 2.5px #0b0b0b; 
+  color: #251101;
+  background-color: #dccbfa;
+  box-shadow: 5px 5px 2.5px #0b0b0b;
 }
 
 .topbar nav a.active {
-  font-weight: 600;              
+  font-weight: 600;
 }
 
 main {
-  max-width: 1000px;             
-  margin: auto;                  
-  padding: 36px 40px 64px;       
+  max-width: 1000px;
+  margin: auto;
+  padding: 36px 40px 64px;
 }
 
 h1 {
-  font-size: 1.75rem;            
-  color: #14213d;                
-  margin-top: 50px;              
+  font-size: 1.75rem;
+  color: #14213d;
+  margin-top: 50px;
 }
 
 .subtitle {
-  color: #0d1015;                
-  margin: 4px 0 24px;            
+  color: #0d1015;
+  margin: 4px 0 24px;
 }
 
 h2 {
-  font-size: 1.2rem;             
-  color: #475569;                
+  font-size: 1.2rem;
+  color: #475569;
 }
 
 button {
-  font: inherit;                 
-  font-weight: 600;              
-  font-size: 0.93rem;            
-  padding: 9px 22px;             
-  border-radius: 10px;                     
-  text-align: center;            
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 9px 22px;
+  border-radius: 10px;
+  text-align: center;
   border: 1px solid #dccbfa;
 }
 
 button:hover {
-  background: #f9a8d400;         
-  border-color: #14213d;         
-  box-shadow: 0 5px 12px rgba(20, 48, 91, 0.18); 
+  background: #f9a8d400;
+  border-color: #14213d;
+  box-shadow: 0 5px 12px rgba(20, 48, 91, 0.18);
 }
 
 .filters {
-  display: grid;                 
-  grid-template-columns: 2fr 1fr 1fr; 
-  gap: 10px;                     
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
 }
 
 .filters input,
 .filters select {
-  font: inherit;                 
-  padding: 9px 12px;             
-  border: 1px solid #000;        
-  border-radius: 6px;            
-  background: #fff;              
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: #fff;
 }
 
 .section-title {
-  margin: 28px 0 14px;           
+  margin: 28px 0 14px;
 }
 
 .list {
   display: flex;
-  flex-direction: column;        
-  gap: 14px;                     
+  flex-direction: column;
+  gap: 14px;
 }
 
 .card {
-  background: #fff;              
-  border-radius: 6px;            
-  padding: 20px;                 
-  display: flex;                 
-  gap: 16px;                     
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
 }
 
 .badge {
-  width: 35px;                   
-  height: 35px;                  
+  width: 35px;
+  height: 35px;
   display: grid;
-  place-items: center;           
-  border-radius: 50%;            
-  background: #dccbfa;           
-  color: #14213d;                
-  font-weight: 700;              
-  font-size: 1.15rem;            
+  place-items: center;
+  border-radius: 50%;
+  background: #dccbfa;
+  color: #14213d;
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .body {
-  flex: 1;                       
+  flex: 1;
   display: flex;
-  flex-direction: column;        
-  gap: 2px;                      
+  flex-direction: column;
+  gap: 2px;
 }
 
 .body h3 {
-  font-size: 1.05rem;            
-  font-weight: 600;              
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .company {
-  font-size: 0.92rem;            
+  font-size: 0.92rem;
 }
 
 .stipend {
-  font-weight: 600;              
-  color: #14213d;                
+  font-weight: 600;
+  color: #14213d;
 }
 
 .actions {
-  gap: 8px;                      
-  margin-top: 12px;              
+  gap: 8px;
+  margin-top: 12px;
 }
 
 button:disabled,
 button:disabled:hover {
-  background: #e7f4ec;           
-  border-color: #bfe0cc;         
-  color: #1f6b43;                
-  cursor: default;               
+  background: #e7f4ec;
+  border-color: #bfe0cc;
+  color: #1f6b43;
+  cursor: default;
 }
