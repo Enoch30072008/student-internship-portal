@@ -13,7 +13,7 @@ function showApplications() {
   if (box == null) {
     return;
   }
-
+  
   box.innerHTML = "";
 
   apps.forEach(function (application, index) {

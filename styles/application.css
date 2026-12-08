@@ -81,17 +81,15 @@ button {
   border-radius: 10px;           
   cursor: pointer;               
   text-align: center;  
-  border: 1px solid #dccbfa;          
+  border: 1px solid #dccbfa;   
+       
 }
 
 button:hover {
   background: #f9a8d400;         
   border-color: #14213d;         
   box-shadow: 0 5px 12px rgba(20, 48, 91, 0.18); 
-}
-
-button:hover {
-  background-color: #f83155;     
+  background-color: #f83155;
 }
 
 .list {
@@ -105,5 +103,7 @@ button:hover {
   border-radius: 6px;            
   padding: 20px;                 
   display: flex;                 
-  gap: 16px;                     
+  gap: 16px;           
+  justify-content: space-between; 
+  align-items: center;         
 }
